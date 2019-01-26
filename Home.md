@@ -77,7 +77,7 @@ namespace ConsleCaller
 }
 ```
 #### Using Colors
-The class Color Tools includes predefined colors, as well as the function RGB. Here you can modify the background color of the window. Unfortunately, it is currently not possible to change the background color of the controls.
+The class Color Tools includes predefined colors, as well as the function RGB. Here you can modify the background color of the window. Unfortunately, it is currently not possible to change the background color of all controls.
 ```c#
 // use the Defined Colors
 this.BackColor = ColorTool.LightGray;
