@@ -13,4 +13,4 @@ You can assign an icon to a window. Currently the icon is loaded from a file. To
             this.Create += MainFrom_Create;
 ```
 
-![Window with Icon](https://github.com/ITAgnesmeyer/CoreWindowsWrapper/Pitures/windows_icon.JPG )
+![Window with Icon](https://github.com/ITAgnesmeyer/CoreWindowsWrapper/blob/master/Pitures/windows_icon.JPG )
