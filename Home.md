@@ -125,3 +125,6 @@ If you want to continue to add main menus next to the File menu, create another 
             this.Menu = menuFile;
 
 ```
+![Menu File](https://github.com/ITAgnesmeyer/CoreWindowsWrapper/blob/master/Pitures/Menu1.jpg)
+![Menu File](https://github.com/ITAgnesmeyer/CoreWindowsWrapper/blob/master/Pitures/Menu2.jpg)
+
