@@ -83,3 +83,45 @@ this.BackColor = ColorTool.LightGray;
 // use the RGB Function
 this.BackColor = ColorTool.RGB(125,125,125);
 ```
+#### Create Menus
+The NativeWindow object has a property Menu. Here is the first entry of the menu deposited. The following example creates a File menu. This menu has 3 items and a separator entries. Open, Close, Separator and Exit.
+```c#
+            //Creating the File Menu
+            NativeMenu menuFile = new NativeMenu("mnuFile", "&File");
+            
+            //Create Sub-Items for File-Menu
+            NativeMenuItem menuFileOpen = new NativeMenuItem("mnuOpen", "&Open");
+            NativeMenuItem menuFileClose = new NativeMenuItem("mnuClose", "&Close Document");
+            NativeMenuItem menuFileSep = new NativeMenuItem("mnuFileSep") {IsSeparator = true};
+            NativeMenuItem menFileExit = new NativeMenuItem("mnuExit", "E&xit");
+
+            //Add Menu Event Handlers
+            menuFileClose.Click += FileClose_Click;
+            menuFileOpen.Click += FileOpen_Click;
+            menFileExit.Click += Menu_Exit;
+
+            //Add The Sub-Items to File-Menu
+            menuFile.Items.Add(menuFileOpen);
+            menuFile.Items.Add(menuFileClose);
+            menuFile.Items.Add(menuFileSep);
+            menuFile.Items.Add(menFileExit);
+
+            //Add the first Element of the Menu to the Form
+            this.Menu = menuFile;
+```
+If you want to continue to add main menus next to the File menu, create another NativeMenu class and add it to the Items listing in the File menu. Each menu entry below the new menu is added to this new menu.
+```c#
+            //Create Help-Menu
+            NativeMenu menuHelp = new NativeMenu("&Help");
+            //Add Sub-Item to Help-Menu
+            NativeMenuItem menuInfo = new NativeMenuItem("&Info");
+            //Add Event-Handler
+            menuInfo.Click += MenuInfo_Click;
+            //Add the Sub-Item to the Help-Menu
+            menuHelp.Items.Add(menuInfo);
+            //Add the Help-Menu to the File-Menu
+            menuFile.Items.Add(menuHelp);
+            //Add the first Element of the Menu to the Form
+            this.Menu = menuFile;
+
+```
