@@ -1,34 +1,61 @@
-To enable the visual style, all you need to do is create an  "app.manifest" file. 
-This file must then be selected in the Project Settings -> Manifest. So that it is compiled into the application. Of course, this only applies to Framework 3.0. This is not possible with Framework 2.X. Here, however, it is still possible to create a separate manifest and then use MT.exe to embed the manifest in the Executable.
-The manifest-file looks like this:
+To enable the visual style, all you need to do is create an **app.manifest** file.
+
+- This file must then be selected in the project settings -> manifest. 
+So that it is compiled into the application. 
+
+- The Maifest file can also be embedded in the executable using MT.exe.
+- The best way is to create a resource file. Icons and accelerators can also be stored with this!
+
+The manifest file looks like this:
 ```xml
-<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity version="1.0.0.0" name="MyApplication.app"/>
-  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
-    <security>
-      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
-       <requestedExecutionLevel level="asInvoker" uiAccess="false" />
-      </requestedPrivileges>
-    </security>
-  </trustInfo>
-<compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
-    <application>
-   </application>
-  </compatibility>
- <dependency>
-    <dependentAssembly>
-      <assemblyIdentity
-          type="win32"
-          name="Microsoft.Windows.Common-Controls"
-          version="6.0.0.0"
-          processorArchitecture="*"
-          publicKeyToken="6595b64144ccf1df"
-          language="*"
-        />
-    </dependentAssembly>
-  </dependency>
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+	<assemblyIdentity name="YourAppName" version="1.0.0.0" type="win32"></assemblyIdentity>
+	<description>Diga Shell</description>
+	<dependency>
+		<dependentAssembly>
+			<assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls"
+                version="6.0.0.0" processorArchitecture="*" publicKeyToken="6595b64144ccf1df"
+                language="*"></assemblyIdentity>
+		</dependentAssembly>
+	</dependency>
+	<dependency>
+		<dependentAssembly>
+			<assemblyIdentity type="win32" name="Microsoft.Windows.Common-Controls"
+                version="6.0.0.0" processorArchitecture="amd64" publicKeyToken="6595b64144ccf1df"
+                language="*"></assemblyIdentity>
+		</dependentAssembly>
+	</dependency>
+	<compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+		<application>
+			<!-- Windows 10 and Windows 11 -->
+			<supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" />
+			<!-- Windows 8.1 -->
+			<supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}" />
+			<!-- Windows 8 -->
+			<supportedOS Id="{4a2f28e3-53b9-4441-ba9c-d69d4a4a6e38}" />
+			<!-- Windows 7 -->
+			<supportedOS Id="{35138b9a-5d96-4fbd-8e2d-a2440225f93a}" />
+			<!-- Windows Vista -->
+			<supportedOS Id="{e2011457-1546-43c5-a5fe-008deee3d3f0}" />
+		</application>
+	</compatibility>
 
-
+	<trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
+		<security>
+			<requestedPrivileges>
+				<!-- For -->
+				<!-- <requestedExecutionLevel level="requireAdministrator" uiAccess="false"></requestedExecutionLevel> -->
+				<requestedExecutionLevel level="asInvoker" uiAccess="false"></requestedExecutionLevel>
+			</requestedPrivileges>
+		</security>
+	</trustInfo>
+	<application xmlns="urn:schemas-microsoft-com:asm.v3">
+		<windowsSettings>
+			<dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/PM</dpiAware>
+			<dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2,PerMonitor</dpiAwareness>
+		</windowsSettings>
+	</application>
 </assembly>
 ```
 ### Use MT.EXE to update the Manifest.
