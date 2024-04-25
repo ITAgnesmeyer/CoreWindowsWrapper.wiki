@@ -5,7 +5,6 @@ The NativeWebBrowser control displays a WebBrowser.
 * The control is based on Edge Chromium WebView2. 
 * You can find a DOT-NET wrapper at the following address:
 [Diga.WebView2](https://github.com/ITAgnesmeyer/Diga.WebView2 "Diga.WebView2") 
-The current version 0.9.430 is used. 
 * In order for the control to be used, Edge Chromium must be installed on the target system.
 * The control has the option of loading local files without HTTP-server.
 
